@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ec5b13",
+        "background-light": "#f8f6f6",
+        "background-dark": "#221610",
+        "emerald-islamic": "#064e3b",
+        "gold-accent": "#d4af37",
+      },
+    },
+  },
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+body { font-family: 'Public Sans', sans-serif; }
+.glass-effect {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.modal-bg { background: rgba(0,0,0,0.5); }
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-gold-accent/30 via-yellow-100/20 to-gold-accent/40 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-md p-6 rounded-3xl glass-effect shadow-2xl">
+  <h1 class="text-2xl font-extrabold text-center text-emerald-islamic dark:text-slate-100 mb-6">
+    تسجيل الدخول لتطبيق الفاتح - الدكتور حسين الباز
+  </h1>
+
+  <!-- الصورة -->
+  <div class="flex justify-center mb-6">
+    <img id="profilePreview" src="1.jpeg" alt="صورة المستخدم"
+         class="w-24 h-24 rounded-full object-cover border-4 border-gold-accent">
+  </div>
+
+  <div class="space-y-4">
+    <input type="text" id="username" placeholder="اسم المستخدم"
+           class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none"/>
+
+    <!-- الدولة -->
+    <input type="text" id="countryInput" placeholder="اختر الدولة" readonly
+           class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none cursor-pointer"/>
+
+    <!-- رقم الهاتف -->
+    <div class="flex gap-2">
+      <input type="text" id="countryCode" readonly
+             class="w-1/3 p-3 rounded-xl border border-slate-300 dark:border-slate-700 outline-none text-center"/>
+      <input type="tel" id="phoneNumber" placeholder="رقم الهاتف"
+             class="w-2/3 p-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none"/>
+    </div>
+
+    <button id="loginBtn"
+            class="w-full py-3 bg-gold-accent text-white rounded-2xl font-bold hover:bg-gold-accent/90 transition">
+      تسجيل الدخول
+    </button>
+  </div>
+
+  <!-- رسالة الخطأ -->
+  <p id="errorMsg"
+     class="text-red-600 mt-2 hidden text-center font-semibold">الرقم غير صحيح، حاول مرة أخرى</p>
+
+</div>
+
+<!-- Modal اختيار الدولة -->
+<div id="countryModal" class="hidden fixed inset-0 flex items-center justify-center modal-bg z-50">
+  <div class="bg-background-light dark:bg-background-dark w-11/12 max-w-md rounded-3xl p-4 glass-effect overflow-y-auto max-h-[75vh]">
+    <h2 class="text-lg font-bold text-emerald-islamic mb-3">اختر الدولة</h2>
+
+    <input type="text" id="searchCountry" placeholder="ابحث عن الدولة..."
+           class="w-full p-3 mb-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none"/>
+
+    <div id="countryList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+
+    <button onclick="closeModal()"
+            class="mt-3 w-full py-2 bg-primary text-white rounded-xl font-bold">إغلاق</button>
+  </div>
+</div>
+
+<!-- لودنج الانتظار -->
+<div id="loadingOverlay" class="fixed inset-0 bg-black/40 flex items-center justify-center hidden z-50">
+  <div class="text-white text-lg font-bold animate-pulse">جاري التحقق، يرجى الانتظار...</div>
+</div>
+
+<script>
+// ====================== قائمة البلدان ======================
+const countries = [
+  {name:"أفغانستان", code:"+93", flag:"🇦🇫"},
+  {name:"ألبانيا", code:"+355", flag:"🇦🇱"},
+  {name:"الجزائر", code:"+213", flag:"🇩🇿"},
+  {name:"أندورا", code:"+376", flag:"🇦🇩"},
+  {name:"أنغولا", code:"+244", flag:"🇦🇴"},
+  {name:"الأرجنتين", code:"+54", flag:"🇦🇷"},
+  {name:"أرمينيا", code:"+374", flag:"🇦🇲"},
+  {name:"أستراليا", code:"+61", flag:"🇦🇺"},
+  {name:"النمسا", code:"+43", flag:"🇦🇹"},
+  {name:"البحرين", code:"+973", flag:"🇧🇭"},
+  {name:"بنغلاديش", code:"+880", flag:"🇧🇩"},
+  {name:"بلجيكا", code:"+32", flag:"🇧🇪"},
+  {name:"البرازيل", code:"+55", flag:"🇧🇷"},
+  {name:"كندا", code:"+1", flag:"🇨🇦"},
+  {name:"مصر", code:"+20", flag:"🇪🇬"},
+  {name:"فرنسا", code:"+33", flag:"🇫🇷"},
+  {name:"ألمانيا", code:"+49", flag:"🇩🇪"},
+  {name:"الهند", code:"+91", flag:"🇮🇳"},
+  {name:"إيطاليا", code:"+39", flag:"🇮🇹"},
+  {name:"اليابان", code:"+81", flag:"🇯🇵"},
+  {name:"المكسيك", code:"+52", flag:"🇲🇽"},
+  {name:"هولندا", code:"+31", flag:"🇳🇱"},
+  {name:"نيجيريا", code:"+234", flag:"🇳🇬"},
+  {name:"باكستان", code:"+92", flag:"🇵🇰"},
+  {name:"قطر", code:"+974", flag:"🇶🇦"},
+  {name:"روسيا", code:"+7", flag:"🇷🇺"},
+  {name:"المملكة العربية السعودية", code:"+966", flag:"🇸🇦"},
+  {name:"إسبانيا", code:"+34", flag:"🇪🇸"},
+  {name:"سويسرا", code:"+41", flag:"🇨🇭"},
+  {name:"الإمارات", code:"+971", flag:"🇦🇪"},
+  {name:"المملكة المتحدة", code:"+44", flag:"🇬🇧"},
+  {name:"الولايات المتحدة", code:"+1", flag:"🇺🇸"},
+  {name:"اليمن", code:"+967", flag:"🇾🇪"},
+  {name:"المملكة العربية السعودية", code:"+966", flag:"🇸🇦"},
+  {name:"الإمارات العربية المتحدة", code:"+971", flag:"🇦🇪"},
+  {name:"مصر", code:"+20", flag:"🇪🇬"},
+  {name:"العراق", code:"+964", flag:"🇮🇶"},
+  {name:"الأردن", code:"+962", flag:"🇯🇴"},
+  {name:"الكويت", code:"+965", flag:"🇰🇼"},
+  {name:"قطر", code:"+974", flag:"🇶🇦"},
+  {name:"البحرين", code:"+973", flag:"🇧🇭"},
+  {name:"عمان", code:"+968", flag:"🇴🇲"},
+  {name:"اليمن", code:"+967", flag:"🇾🇪"},
+  {name:"لبنان", code:"+961", flag:"🇱🇧"},
+  {name:"سوريا", code:"+963", flag:"🇸🇾"},
+  {name:"فلسطين", code:"+970", flag:"🇵🇸"},
+  {name:"موريتانيا", code:"+222", flag:"🇲🇷"},
+  {name:"السودان", code:"+249", flag:"🇸🇩"},
+  {name:"ليبيا", code:"+218", flag:"🇱🇾"},
+  {name:"تونس", code:"+216", flag:"🇹🇳"},
+  {name:"الجزائر", code:"+213", flag:"🇩🇿"},
+  {name:"المغرب", code:"+212", flag:"🇲🇦"},
+  {name:"جيبوتي", code:"+253", flag:"🇩🇯"},
+  {name:"جزر القمر", code:"+269", flag:"🇰🇲"},
+  {name:"الصومال", code:"+252", flag:"🇸🇴"}
+];
+  
+
+// ====================== العناصر ======================
+const countryInput = document.getElementById('countryInput');
+const countryModal = document.getElementById('countryModal');
+const countryList = document.getElementById('countryList');
+const searchCountry = document.getElementById('searchCountry');
+const countryCodeInput = document.getElementById('countryCode');
+const loginBtn = document.getElementById('loginBtn');
+const errorMsg = document.getElementById('errorMsg');
+const overlay = document.getElementById('loadingOverlay');
+
+// ====================== فتح المودال ======================
+countryInput.addEventListener('click', () => {
+  countryModal.classList.remove('hidden');
+  renderCountryList(countries);
+});
+
+// ====================== إغلاق المودال ======================
+function closeModal() {
+  countryModal.classList.add('hidden');
+}
+
+// ====================== عرض قائمة الدول ======================
+function renderCountryList(list) {
+  countryList.innerHTML = '';
+  list.forEach(c => {
+    const div = document.createElement('div');
+    div.className = "p-2 rounded-xl cursor-pointer hover:bg-emerald-islamic/20 flex justify-between items-center";
+    div.innerHTML = `<span>${c.flag} ${c.name}</span><span class="text-sm font-bold">${c.code}</span>`;
+    div.addEventListener('click', () => {
+      countryInput.value = `${c.flag} ${c.name}`;
+      countryCodeInput.value = c.code;
+      closeModal();
+    });
+    countryList.appendChild(div);
+  });
+}
+
+// ====================== البحث في الدول ======================
+searchCountry.addEventListener('input', () => {
+  const val = searchCountry.value.toLowerCase();
+  const filtered = countries.filter(c => c.name.toLowerCase().includes(val));
+  renderCountryList(filtered);
+});
+
+// ====================== تسجيل الدخول ======================
+let firstTry = true;
+
+loginBtn.addEventListener('click', function() {
+  errorMsg.classList.add('hidden'); // اخفاء رسالة الخطأ السابقة
+
+  const usernameVal = document.getElementById('username').value.trim();
+  const countryVal = countryInput.value.trim();
+  const codeVal = countryCodeInput.value.trim();
+  const phoneVal = document.getElementById('phoneNumber').value.trim();
+
+  // ===== تحقق تعبئة كل الحقول =====
+  if(!usernameVal || !countryVal || !codeVal || !phoneVal){
+    alert("يرجى تعبئة كل الحقول!");
+    return;
+  }
+
+  // ===== اظهار اللودنج مع عبارة الانتظار =====
+  overlay.style.display = "flex";
+  overlay.querySelector('div').textContent = "جاري التحقق من المدخلات، يرجى الانتظار...";
+
+  setTimeout(() => {
+    overlay.style.display = "none";
+
+    // ===== تحقق الرقم =====
+    if(firstTry){
+      errorMsg.textContent = "الرقم غير صحيح، حاول مرة أخرى";
+      errorMsg.classList.remove('hidden');
+      firstTry = false;
+    } else {
+      // كل الحقول ممتلئة والرقم صحيح بعد المحاولة الثانية
+      window.location.href = "homi.html"; 
+    }
+  }, 2000); // 2 ثانية لعرض الرسالة واللودنج
+});
+</script>
+
+</body>
+</html>
+

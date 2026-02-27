@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                        "emerald-islamic": "#064e3b",
+                        "gold-accent": "#d4af37",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100%, 0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script>
+  // عند تحميل الصفحة
+  if (localStorage.getItem("theme") === "dark") {
+    document.documentElement.classList.add("dark");
+  } else {
+    document.documentElement.classList.remove("dark");
+  }
+</script>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/100 flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional man in a suit" 
+src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJz3V-axp68b2SftfGAStU7nV-Ihq3K-ZxvP6lUaxsPiHHvOUCPx9Va4m1ssG4_zSaI2v2EPCYUbaWA8xKosLHOmuve1-lGzctHqjT15tCY-Yp2Qd5wDgn0z_WEAn8rqz5rCfYsgtK_nx5zzR_F2iMAAflJVXN1EB86aS4eidABjZcZpzZz7ZOSq35VYK00oJoKPyLpIqm4NEKvNNSTx_dAu_AJzP_QYkvFcKf_Gug5GZFen5TsrL28g54m3PDrwUyqHSJlvHK6w"/>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-emerald-islamic dark:text-slate-100">الفاتح</h1>
+<p class="text-[15px] uppercase tracking-widest text-primary font-bold"> الدكتور حسين الباز الحسني</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+</button>
+<button onclick="toggleTheme()" 
+class="size-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block text-yellow-500">light_mode</span>
+</button>
+</div>
+</header>
+<main class="pb-24">
+
+</section> 
+<section class="px-6 pt-6">
+  <div class="slider relative w-full aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl">
+
+    <!-- Slides -->
+    <div class="slides flex h-full transition-transform duration-700">
+
+      <!-- Slide 1 -->
+      <div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('sd.png');">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+        <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+         <h2 class="text-x1 font-bold mb-1 leading-tight">العلم نور يقذفه الله في القلب</h2>
+          
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('as.png');">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+       <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+         
+          <h2 class="text-xl font-bold mb-1 leading-tight">  المدافع عن دين الاسلام </h2>
+         
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+     
+<div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('1.jpeg');">
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+       <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+          <h2 class="text-xl font-bold mb-1 leading-tight">اسد اهل السنة   </h2>
+        </div>
+
+
+
+      </div><div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('4.jpeg');">
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+       <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+    
+          <h2 class="text-xl font-bold mb-1 leading-tight">متخصص في محاورت الاديان  </h2>
+    
+        </div>
+      </div><div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('5.jpeg');">
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+        <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+          
+          <h2 class="text-xl font-bold mb-1 leading-tight">ان الله يدافع عن الذين امنو  </h2>
+
+        </div>
+      </div><div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('6.jpeg');">
+          
+
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+        <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+          <h2 class="text-xl font-bold mb-1 leading-tight">الله حيوو التشيع الى زوال  </h2>
+         
+        </div>
+      </div>
+      <div class="slide min-w-full relative">
+        <div class="absolute inset-0 bg-cover bg-center"
+          style="background-image: url('7.jpeg');">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+      <div class="absolute bottom-0 right-6 left-1 glass-effect rounded-2xl p-2 text-white">
+          <h2 class="text-xl font-bold mb-1 leading-tight">مزلزل عروش الطغات  </h2>
+        </div>
+    </div>
+
+   
+    <!-- Indicators -->
+    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+      <span class="dot w-2.5 h-2.5 bg-white/50 rounded-full cursor-pointer" onclick="goToSlide(0)"></span>
+      <span class="dot w-2.5 h-2.5 bg-white/50 rounded-full cursor-pointer" onclick="goToSlide(1)"></span>
+      <span class="dot w-2.5 h-2.5 bg-white/50 rounded-full cursor-pointer" onclick="goToSlide(2)"></span>
+    </div>
+
+  </div>
+</section>
+<!-- Scrolling Ticker -->
+<div class="mt-6 border-y border-primary/50 bg-primary/5 py-2 overflow-hidden flex">
+<div class="ticker-wrap flex-1 flex">
+<div class="ticker-content flex gap-12 items-center text-sm font-medium text-emerald-islamic dark:text-primary">
+<span class="flex items-center gap-2"><span class="size-1.5 bg-primary rounded-full"></span> بث مباشر الليلة الساعة 9 مساءً بتوقيت مكة المكرمة</span>
+<span class="flex items-center gap-2"><span class="size-1.5 bg-primary rounded-full"></span> تم إضافة 15 حديثاً جديداً في قسم الأحاديث الصحيحة</span>
+<span class="flex items-center gap-2"><span class="size-1.5 bg-primary rounded-full"></span>    اسد اهل السنة والجماعة الباز الحسني  </span>
+<span class="flex items-center gap-2"><span class="size-1.5 bg-primary rounded-full"></span>    تابعو حسابات الفاتح الدكتور حسين الباز  </span>
+</div>
+</div>
+</div>
+<!-- Quick Access Grid -->
+<section class="px-6 mt-8">
+<div class="flex items-center justify-between mb-4">
+
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-5 gap-4">
+
+  <!-- الهدايات -->
+  <a href="hidayat.html" class="flex flex-col items-center gap-2 group">
+    <div class="size-16 rounded-3xl bg-[#e6f4f1] dark:bg-emerald-islamic/20 flex items-center justify-center transition-all group-hover:-translate-y-1 shadow-sm">
+      <span class="material-symbols-outlined text-emerald-islamic dark:text-emerald-400 text-3xl">explore</span>
+    </div>
+    <span class="text-xs font-bold text-slate-600 dark:text-slate-400">الهدايات<h1>(1750)</h1></span>
+  </a>
+
+  <!-- المناظرات -->
+  <a href="debates.html" class="flex flex-col items-center gap-2 group">
+    <div class="size-16 rounded-3xl bg-[#fff2e6] dark:bg-primary/20 flex items-center justify-center transition-all group-hover:-translate-y-1 shadow-sm">
+      <span class="material-symbols-outlined text-primary text-3xl">forum</span>
+    </div>
+    <span class="text-xs font-bold text-slate-600 dark:text-slate-400">المناظرات</span>
+  </a>
+
+
+  <!-- الأحاديث -->
+  <a href="ahadith.html" class="flex flex-col items-center gap-2 group">
+    <div class="size-16 rounded-3xl bg-[#fdf2f8] dark:bg-pink-900/20 flex items-center justify-center transition-all group-hover:-translate-y-1 shadow-sm">
+      <span class="material-symbols-outlined text-pink-600 dark:text-pink-400 text-3xl">history_edu</span>
+    </div>
+    <span class="text-xs font-bold text-slate-600 dark:text-slate-400">الأحاديث</span>
+  </a>
+
+  <!-- دعم المتعففين -->
+  <a href="ansh.html" class="flex flex-col items-center gap-2 group">
+    <div class="size-16 rounded-3xl bg-[#f0fdf4] dark:bg-green-900/20 flex items-center justify-center transition-all group-hover:-translate-y-1 shadow-sm">
+      <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-3xl">support_agent</span>
+    </div>
+    <span class="text-xs font-bold text-slate-600 dark:text-slate-400">الانشطة الاجتماعية </span>
+  </a>
+
+</div>
+</section>
+<!-- Top Debaters -->
+<section class="mt-10">
+<div class="px-6 flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">أبرز المناظرين</h3>
+</div>
+
+<div class="flex gap-4 overflow-x-auto px-6 no-scrollbar pb-4">
+
+<!-- Card 1 -->
+<div class="min-w-[200px] bg-white dark:bg-slate-800/50 rounded-3xl p-4 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+<div class="size-24 mx-auto rounded-full bg-slate-200 dark:bg-slate-700 mb-3 overflow-hidden border-4 border-primary/10">
+<img src="2.jpeg" class="w-full h-full object-cover"/>
+</div>
+
+<h4 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm mb-2">
+الشيخ هاشم هنداوي
+</h4>
+
+<div class="flex justify-center gap-2 mb-4">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-[9px] px-2 py-0.5 rounded-full font-bold">
+128 هداية
+</span>
+<span class="bg-primary/10 text-primary text-[9px] px-2 py-0.5 rounded-full font-bold">
+45 مناظرة
+</span>
+</div>
+
+<a href="mn2.html"
+class="block text-center w-full py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors hover:bg-primary hover:text-white">
+عرض الملف
+</a>
+
+</div>
+
+
+<!-- Card 2 -->
+<div class="min-w-[200px] bg-white dark:bg-slate-800/50 rounded-3xl p-4 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+<div class="size-24 mx-auto rounded-full bg-slate-200 dark:bg-slate-700 mb-3 overflow-hidden border-4 border-primary/10">
+<img src="3.jpeg" class="w-full h-full object-cover"/>
+</div>
+
+<h4 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm mb-2">
+د. عاصم هيثم
+</h4>
+
+<div class="flex justify-center gap-2 mb-4">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-[9px] px-2 py-0.5 rounded-full font-bold">
+310 هداية
+</span>
+<span class="bg-primary/10 text-primary text-[9px] px-2 py-0.5 rounded-full font-bold">
+89 مناظرة
+</span>
+</div>
+
+<a href="mn1.html"
+class="block text-center w-full py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors hover:bg-primary hover:text-white">
+عرض الملف
+</a>
+
+</div>
+
+
+<!-- Card 3 -->
+<div class="min-w-[200px] bg-white dark:bg-slate-800/50 rounded-3xl p-4 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+<div class="size-24 mx-auto rounded-full bg-slate-200 dark:bg-slate-700 mb-3 overflow-hidden border-4 border-primary/10">
+<img src="4.jpeg" class="w-full h-full object-cover"/>
+</div>
+
+<h4 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm mb-2">
+الشيخ ابو عبد الرحمن البغدادي
+</h4>
+
+<div class="flex justify-center gap-2 mb-4">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-[9px] px-2 py-0.5 rounded-full font-bold">
+95 هداية
+</span>
+<span class="bg-primary/10 text-primary text-[9px] px-2 py-0.5 rounded-full font-bold">
+12 مناظرة
+</span>
+</div>
+
+<a href="mn3.html"
+class="block text-center w-full py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition-colors hover:bg-primary hover:text-white">
+عرض الملف
+</a>
+
+</div>
+
+</div>
+</section>
+</section>
+<!-- Action Buttons -->
+<section class="px-6 mt-8 space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="relative overflow-hidden bg-emerald-islamic rounded-3xl p-5 text-white h-40 flex flex-col justify-end group cursor-pointer">
+<span class="material-symbols-outlined absolute top-4 left-4 text-white/20 text-6xl group-hover:scale-110 transition-transform">play_circle</span>
+<h4 class="text-lg font-bold relative z-10">مشاهدة الفيديوهات</h4>
+<p class="text-[10px] text-white/70 relative z-10">أرشيف كامل للمحاضرات والمناظرات</p>
+</div>
+
+<!-- <div class="relative overflow-hidden bg-slate-800 rounded-3xl p-5 text-white h-40 flex flex-col justify-end group cursor-pointer"> -->
+<a href="channels.html" class="relative overflow-hidden bg-slate-800 rounded-3xl p-5 text-white h-40 flex flex-col justify-end group cursor-pointer">
+<span class="material-symbols-outlined absolute top-4 left-4 text-white/20 text-6xl group-hover:scale-110 transition-transform">share</span>
+<h4 class="text-lg font-bold relative z-10">قنوات التواصل</h4>
+<p class="text-[10px] text-white/70 relative z-10">تابعنا على المنصات المختلفة</p>
+</a>
+</div>
+</div>
+
+ <a href="biography.html" class="w-full bg-primary hover:bg-primary/90 text-white rounded-3xl py-6 px-6 flex items-center justify-between group shadow-lg shadow-primary/20">>
+<div class="flex flex-col items-start">
+<span class="text-sm font-bold">سيرة الدكتور حسين الباز</span>
+<span class="text-[10px] opacity-80">تعرف على مسيرة الفاتح العلمية والدعوية</span>
+</div>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_back</span>
+</a>
+
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-6 py-4 z-50">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined font-bold">home</span>
+<span class="text-[10px] font-bold">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="library.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-bold">المكتبة</span>
+</a>
+<div class="relative -mt-10">
+<button class="size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 flex items-center justify-center border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-[10px] font-bold">المجتمع</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">الإعدادات</span>
+</a>
+</div>
+</nav>
+<script>
+  const slides = document.querySelector('.slides');
+  const dots = document.querySelectorAll('.dot');
+  const totalSlides = document.querySelectorAll('.slide').length;
+  let index = 0;
+
+  function updateSlider() {
+   slides.style.transform = `translateX(${index * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('bg-white'));
+    dots[index].classList.add('bg-white');
+  }
+
+  function nextSlide() {
+    index = (index + 1) % totalSlides;
+    updateSlider();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + totalSlides) % totalSlides;
+    updateSlider();
+  }
+
+  function goToSlide(i) {
+    index = i;
+    updateSlider();
+  }
+
+  // تبديل تلقائي كل 5 ثواني
+  setInterval(nextSlide, 3000);
+
+  updateSlider();
+  
+function toggleTheme() {
+  const html = document.documentElement;
+
+  if (html.classList.contains("dark")) {
+    html.classList.remove("dark");
+    localStorage.setItem("theme", "light");
+  } else {
+    html.classList.add("dark");
+    localStorage.setItem("theme", "dark");
+  }
+}
+
+</script>
+</body></html>

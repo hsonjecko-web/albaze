@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ec5b13",
+        "background-light": "#f8f6f6",
+        "background-dark": "#221610",
+        "emerald-islamic": "#064e3b",
+        "gold-accent": "#d4af37",
+      },
+    },
+  },
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+body { font-family: 'Public Sans', sans-serif; }
+.glass-effect {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+  
+ <a href="homi.html" class="flex items-center gap-2 text-primary font-bold">
+  <span class="material-symbols-outlined">arrow_forward</span>
+  رجوع
+</a>
+
+  <h1 class="text-xl font-extrabold text-center text-emerald-islamic dark:text-slate-100">
+    الفاتح    الدكتور حسين الباز
+  </h1>
+
+  <button onclick="document.documentElement.classList.toggle('dark')" class="size-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
+    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+    <span class="material-symbols-outlined hidden dark:block text-yellow-500">light_mode</span>
+  </button>
+
+</header>
+<h1 class="text-xl0 font-bold text-center text-emerald-600 dark:text-slate-100">
+مصادر اهل السنه والجماعة
+</h1>
+<h3 class="text-xl font-bold text-center text-emerald-500 dark:text-slate-100">
+احاديث النبي صلى الله عليه وسلم
+</h3>
+<main class="px-6 py-10">
+
+  <!-- بحث -->
+  <div class="mb-6">
+    <input type="text" id="searchHadith" placeholder="ابحث عن حديث..."
+           class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-primary outline-none"/>
+  </div>
+
+  <!-- قائمة الأحاديث -->
+  <div id="hadithList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- سيتم ملئها بالـ JS -->
+  </div>
+</main>
+
+<script>
+  
+    const hadiths = [
+  {text:"إنما الأعمال بالنيات", source:"صحيح البخاري", book:"كتاب الإيمان", number:"1"},
+  {text:"الدين النصيحة", source:"صحيح مسلم", book:"كتاب الإيمان", number:"55"},
+  {text:"لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", source:"صحيح البخاري", book:"كتاب الإيمان", number:"13"},
+  {text:"الكلمة الطيبة صدقة", source:"صحيح البخاري ومسلم", book:"كتاب البر والصلة", number:"6236"},
+  {text:"من غشنا فليس منا", source:"صحيح مسلم", book:"كتاب الإيمان", number:"101"},
+  {text:"الحياء من الإيمان", source:"صحيح البخاري ومسلم", book:"كتاب الإيمان", number:"78"},
+  {text:"من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت", source:"صحيح البخاري", book:"كتاب الإيمان", number:"6018"},
+  {text:"الصبر نصف الإيمان", source:"سنن أبي داود", book:"كتاب الصيام", number:"1499"},
+  {text:"لا ضرر ولا ضرار", source:"سنن ابن ماجه", book:"كتاب الحدود", number:"2340"},
+  {text:"احفظ الله يحفظك", source:"سنن الترمذي", book:"كتاب البر والصلة", number:"2516"},
+  {text:"من صلى علي صلاة واحدة صلى الله عليه بها عشراً", source:"صحيح مسلم", book:"كتاب الصلاة", number:"406"},
+  {text:"إن الله يحب إذا عمل أحدكم عملاً أن يتقنه", source:"صحيح البخاري", book:"كتاب الأرزاق", number:"2076"},
+  {text:"من ستر مسلمًا ستره الله", source:"صحيح البخاري ومسلم", book:"كتاب العتق", number:"6136"},
+  {text:"المؤمن للمؤمن كالبنيان يشد بعضه بعضًا", source:"صحيح البخاري ومسلم", book:"كتاب الإيمان", number:"6029"},
+  {text:"طلب العلم فريضة على كل مسلم", source:"سنن ابن ماجه", book:"كتاب العلم", number:"224"},
+  {text:"خيركم من تعلم القرآن وعلمه", source:"صحيح البخاري ومسلم", book:"كتاب التفسير", number:"5027"},
+  {text:"إنما المؤمنون إخوة", source:"صحيح البخاري ومسلم", book:"كتاب الإيمان", number:"6012"},
+  {text:"من دل على خير فله مثل أجر فاعله", source:"صحيح مسلم", book:"كتاب البر والصلة", number:"1893"},
+  {text:"اتق الله حيثما كنت", source:"سنن الترمذي", book:"كتاب الزهد", number:"2517"},
+  {text:"النظافة من الإيمان", source:"صحيح مسلم", book:"كتاب الطهارة", number:"223"},
+  {text:"الرفق لا يكون في شيء إلا زانه", source:"صحيح مسلم", book:"كتاب البر", number:"2592"},
+  {text:"لا يدخل الجنة من لا يأمن جاره بوائقه", source:"صحيح البخاري", book:"كتاب الأطعمة", number:"6025"},
+  {text:"من بات شبعانًا بينما جاره جائع فقد كفر", source:"صحيح البخاري", book:"كتاب اللباس", number:"6024"},
+  {text:"أحب الأعمال إلى الله سرور تدخله على مسلم", source:"سنن الترمذي", book:"كتاب البر", number:"1956"},
+  {text:"من كان يؤمن بالله واليوم الآخر فليكرم ضيفه", source:"صحيح البخاري", book:"كتاب الأدب", number:"5996"},
+  {text:"سامحوا تسترحموا", source:"سنن الترمذي", book:"كتاب الأدب", number:"2001"},
+  {text:"حبب إلي من دنياكم النساء وطيب الطعام", source:"صحيح مسلم", book:"كتاب اللباس", number:"2074"},
+  {text:"ترك المعاصي أفضل من كثرة الصلاة والصيام", source:"سنن الترمذي", book:"كتاب الزهد", number:"2349"},
+  {text:"مثل المؤمنين في توادهم...", source:"صحيح البخاري ومسلم", book:"كتاب الإيمان", number:"6028"},
+  {text:"لا حسد إلا في اثنتين", source:"صحيح البخاري ومسلم", book:"كتاب الرقاق", number:"6067"},
+  {text:"إذا مات الإنسان انقطع عمله إلا من ثلاث", source:"صحيح مسلم", book:"كتاب الزكاة", number:"2067"},
+  {text:"من سلك طريقًا يلتمس فيه علمًا...", source:"سنن الترمذي", book:"كتاب العلم", number:"2643"},
+  {text:"من لا يشكر الناس لا يشكر الله", source:"سنن الترمذي", book:"كتاب البر", number:"1957"},
+  {text:"البِرّ حسن الخلق", source:"صحيح البخاري", book:"كتاب الأدب", number:"6033"},
+  {text:"من صلى البردين دخل الجنة", source:"صحيح البخاري ومسلم", book:"كتاب المناسك", number:"476"},
+  {text:"المال حلال طيّب", source:"صحيح مسلم", book:"كتاب المعاملات", number:"2615"},
+  {text:"الدعاء مجاب ما لم يكن فيه إثم", source:"سنن الترمذي", book:"كتاب الدعوات", number:"3471"},
+  {text:"الشكر يزيد النعم", source:"سنن الترمذي", book:"كتاب البر", number:"1916"},
+  {text:"المؤمن القوي أحب إلى الله من المؤمن الضعيف", source:"صحيح مسلم", book:"كتاب الإيمان", number:"2664"},
+  {text:"من تواضع لله رفعه", source:"صحيح مسلم", book:"كتاب البيوع", number:"2588"},
+  {text:"انظُر إلى من هو أدنى منك...", source:"سنن الترمذي", book:"كتاب الزهد", number:"2425"},
+  {text:"حسن الظن بالله من الإيمان", source:"سنن الترمذي", book:"كتاب الإيمان", number:"2497"},
+  {text:"لا تجعل الدنيا أكبر همّك", source:"سنن أبي داود", book:"كتاب الزهد", number:"4231"},
+  {text:"الوقت كالسيف...", source:"سنن الترمذي", book:"كتاب الأدب", number:"2342"},
+  {text:"الإحسان إلى الوالدين...", source:"صحيح البخاري", book:"كتاب البر", number:"5971"},
+  {text:"العفو عند المقدرة...", source:"سنن ابن ماجه", book:"كتاب البر", number:"4212"},
+  {text:"التعاون على البرّ والتقوى", source:"صحيح البخاري", book:"كتاب الأدب", number:"6064"},
+  {text:"خير الناس أنفعهم للناس", source:"صحيح الطبراني", book:"كتاب المناقب", number:"5678"},
+  {text:"من كان يؤمن بالله واليوم الآخر فليكرم جاره", source:"سنن النسائي", book:"كتاب البر", number:"5078"},
+  {text:"من ستر مسلمًا ستره الله في الدنيا والآخرة", source:"سنن ابن ماجه", book:"كتاب البر", number:"4238"},
+  {text:"إذا أحب الله عبدًا نادى جبريل أن الله يحب فلانًا فأحبوه", source:"سنن الترمذي", book:"كتاب التوحيد", number:"2565"},
+  {text:"الماسلين أثبت عند الله أجرًا يوم القيامة", source:"سنن الترمذي", book:"كتاب الزهد", number:"2374"},
+  {text:"من أراح مسلمًا من شدّةٍ كُرِمَ عند الله", source:"سنن أبي داود", book:"كتاب البر", number:"4956"},
+  {text:"بالحق أُمرت أن أقاتل الناس حتى يشهدوا أن لا إله إلا الله", source:"صحيح البخاري", book:"كتاب الجهاد", number:"2890"},
+  {text:"الدنيا سجن المؤمن وجنة الكافر", source:"صحيح مسلم", book:"كتاب الزهد", number:"2951"},
+  {text:"أفضل الجهاد كلمة حق عند سلطان جائر", source:"سنن الترمذي", book:"كتاب الفتن", number:"2150"},
+  {text:"من قرأ حرفًا من كتاب الله فله حسنة", source:"سنن الترمذي", book:"كتاب القراءة", number:"2910"},
+  {text:"لا يؤمن أحدكم حتى يكون هواه تبعًا لما جئت به", source:"سنن الترمذي", book:"كتاب الإيمان", number:"2309"},
+  {text:"البر حسن الخلق", source:"صحيح مسلم", book:"كتاب البر", number:"2608"},
+  {text:"من أحب لله وأبغض لله وأعطى لله ومنع لله كان تمام الإيمان", source:"سنن الترمذي", book:"كتاب الإيمان", number:"2458"},
+  {text:"خير الكلام ما قلّ و دلّ", source:"صحيح مسلم", book:"كتاب الفضائل", number:"2682"},
+  {text:"ترى المؤمنين في تراحمهم وتعاطفهم", source:"صحيح البخاري", book:"كتاب الإيمان", number:"6028"},
+  {text:"من أفشى السلام فله أجر من أفشى السلام", source:"سنن الترمذي", book:"كتاب الأدب", number:"2727"},
+  {text:"أحب الأعمال إلى الله أدومها وإن قلّت", source:"صحيح البخاري", book:"كتاب الوضوء", number:"153"},
+  {text:"من صام رمضان ثم أتبعه ستًا من شوال فكأنما صام الدهر", source:"صحيح مسلم", book:"كتاب الصيام", number:"1164"},
+  {text:"حبّك للناس ما تحب لنفسك من الإيمان", source:"سنن النسائي", book:"كتاب الإيمان", number:"5035"},
+  {text:"لا تزول قدم عبد يوم القيامة حتى يُسأل عن أربع", source:"سنن الترمذي", book:"كتاب البر", number:"2416"},
+  {text:"العلم بالتعلم والعمل به والنباهة", source:"سنن أبو داود", book:"كتاب العلم", number:"3630"},
+  {text:"الخلق الحسن يُكسب صاحبه محبة الله والناس", source:"سنن ابن ماجه", book:"كتاب الأدب", number:"4210"},
+  {text:"حبّ المال رأس كل خطيئة", source:"سنن أبو داود", book:"كتاب الزكاة", number:"3644"},
+  {text:"من سلك طريقًا يلتمس فيه علمًا سهل الله له طريقًا إلى الجنة", source:"سنن الترمذي", book:"كتاب العلم", number:"2643"},
+  {text:"من لم يرحم لا يُرحم", source:"صحيح البخاري", book:"كتاب الأدب", number:"6065"},
+  {text:"من ستر مسلمًا ستره الله يوم القيامة", source:"سنن الترمذي", book:"كتاب الأدب", number:"2001"},
+  {text:"لا تَحَقِرَنَّ من المعروف شيئًا", source:"صحيح مسلم", book:"كتاب البر", number:"2561"},
+  {text:"من أطعم الطعام وصل الرحم", source:"سنن الترمذي", book:"كتاب البر", number:"1934"},
+  {text:"الحياء لا يأتي إلا بخير", source:"صحيح البخاري", book:"كتاب الإيمان", number:"6115"},
+  {text:"من سلوك طريق يلتمس فيه علمًا سهل الله له طريقًا إلى الجنة", source:"سنن أبي داود", book:"كتاب العلم", number:"3667"},
+  {text:"إن الله جميل يحب الجمال", source:"صحيح مسلم", book:"كتاب اللباس", number:"2625"},
+  {text:"الصدق يهدي إلى البر", source:"صحيح البخاري", book:"كتاب الإيمان", number:"6094"},
+  {text:"المؤمن مرآة أخيه", source:"سنن الترمذي", book:"كتاب الإيمان", number:"2514"},
+  {text:"من جعل آخرته همه جعل الله غناه في قلبه", source:"سنن ابن ماجه", book:"كتاب الزهد", number:"4255"},
+  {text:"استوصوا بالنساء خيرًا", source:"صحيح البخاري", book:"كتاب النكاح", number:"5189"},
+  {text:"من حافظ على صلاة في جماعة كتب له بسبعة وعشرين درجة", source:"سنن الترمذي", book:"كتاب الصلاة", number:"2901"},
+  {text:"مثل المؤمنين في توادهم كالجسد إذا اشتكى منه عضو تداعى له سائر الجسد", source:"صحيح البخاري", book:"كتاب الإيمان", number:"6029"},
+  {text:"من حسن إسلام المرء تركه ما لا يعنيه", source:"صحيح الترمذي", book:"كتاب البر", number:"2317"},
+  {text:"لا يدخل الجنة من لا يأمن جاره بوائقه", source:"صحيح مسلم", book:"كتاب الإيمان", number:"37"},
+  {text:"الدنيا سجن المؤمن وجنة الكافر", source:"سنن أبي داود", book:"كتاب الزهد", number:"4593"},
+  {text:"من أكل ثلثه وشرب ثلثه وتخرّج ثلثه فعندنا قوَّام", source:"سنن النسائي", book:"كتاب الصحة", number:"5041"},
+  {text:"من كان يؤمن بالله واليوم الآخر فليكرم جاره", source:"حديث حسن", book:"سنن أبي داود", number:"4941"},
+  {text:"الرفق من الإيمان", source:"سنن النسائي", book:"كتاب البر", number:"5032"},
+  {text:"من يهد الله فلا مضل له", source:"صحيح البخاري", book:"كتاب الإيمان", number:"7407"},
+  {text:"ارضَ بما قسم الله لك تكن أغنى الناس", source:"سنن الترمذي", book:"كتاب الزهد", number:"2462"},
+  {text:"أحب الأعمال إلى الله أدومها وإن قلَّ", source:"صحيح مسلم", book:"كتاب البر", number:"2661"},
+  {text:"من حسن إسلام المرء...", source:"سنن الترمذي", book:"كتاب الأدب", number:"2509"},
+  {text:"إن أحب الناس إلى الله أنفعهم للناس", source:"سنن الطبراني", book:"كتاب المناقب", number:"5720"},
+  {text:"أحب إليّ من أن ألقى الله...", source:"سنن الترمذي", book:"كتاب الزهد", number:"2389"},
+  {text:"التعاون على البر والتقوى", source:"صحيح البخاري", book:"كتاب الأدب", number:"6064"}
+
+];
+
+  const hadithList = document.getElementById('hadithList');
+  const searchInput = document.getElementById('searchHadith');
+
+  function renderHadiths(list) {
+    hadithList.innerHTML = '';
+    list.forEach(h => {
+      const card = document.createElement('div');
+      card.className = "p-4 rounded-2xl glass-effect shadow-md hover:shadow-xl transition cursor-pointer";
+      card.innerHTML = `
+  <p class="font-semibold text-slate-800 dark:text-slate-100 mb-2">"${h.text}"</p>
+  <p class="text-xs font-bold text-emerald-islamic dark:text-emerald-400">
+    الكتاب: ${h.book} | المصدر: ${h.source} | رقم الحديث: ${h.number}
+  </p>
+`;
+      hadithList.appendChild(card);
+    });
+  }
+
+  renderHadiths(hadiths);
+
+  searchInput.addEventListener('input', () => {
+    const val = searchInput.value.toLowerCase();
+    const filtered = hadiths.filter(h => h.text.toLowerCase().includes(val));
+    renderHadiths(filtered);
+  });
+</script>
+
+
+
+
+</main>
+</body>
+</html>

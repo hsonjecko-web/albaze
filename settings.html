@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ec5b13",
+        "background-light": "#f8f6f6",
+        "background-dark": "#221610",
+        "emerald-islamic": "#064e3b",
+        "gold-accent": "#d4af37",
+      },
+    },
+  },
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+body { font-family: 'Public Sans', sans-serif; }
+.glass-effect {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+  
+ <a href="homi.html" class="flex items-center gap-2 text-primary font-bold">
+  <span class="material-symbols-outlined">arrow_forward</span>
+  رجوع
+</a>
+
+  <h1 class="text-xl font-bold text-center text-emerald-600 dark:text-slate-100">
+اعدادات التطبيق
+</h1>
+
+  <button onclick="document.documentElement.classList.toggle('dark')" class="size-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
+    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+    <span class="material-symbols-outlined hidden dark:block text-yellow-500">light_mode</span>
+  </button>
+
+</header>
+
+
+
+
+
+<main class="max-w-xl mx-auto p-6">
+
+<div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg p-6 space-y-6">
+
+<!-- صورة المستخدم -->
+<div class="flex flex-col items-center">
+<img id="previewImage" class="w-28 h-28 rounded-full object-cover border-4 border-orange-500 mb-3" src="https://via.placeholder.com/150">
+<input type="file" accept="image/*" onchange="loadImage(event)" class="text-sm">
+</div>
+
+<!-- الاسم -->
+<div>
+<label class="text-sm font-bold dark:text-white">الاسم الكامل</label>
+<input id="name" type="text" class="w-full mt-1 p-3 rounded-xl bg-slate-100 dark:bg-slate-700 dark:text-white">
+</div>
+
+<!-- البريد -->
+<div>
+<label class="text-sm font-bold dark:text-white">البريد الإلكتروني</label>
+<input id="email" type="email" class="w-full mt-1 p-3 rounded-xl bg-slate-100 dark:bg-slate-700 dark:text-white">
+</div>
+
+<!-- الهاتف -->
+<div>
+<label class="text-sm font-bold dark:text-white">رقم الهاتف</label>
+<input id="phone" type="text" class="w-full mt-1 p-3 rounded-xl bg-slate-100 dark:bg-slate-700 dark:text-white">
+</div>
+
+<!-- كلمة المرور -->
+<div>
+<label class="text-sm font-bold dark:text-white">كلمة المرور</label>
+<input id="password" type="password" class="w-full mt-1 p-3 rounded-xl bg-slate-100 dark:bg-slate-700 dark:text-white">
+</div>
+
+<button onclick="saveSettings()" class="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-bold">
+حفظ التغييرات
+</button>
+
+</div>
+</main>
+
+
+<script>
+
+// تحميل البيانات عند فتح الصفحة
+window.onload = function() {
+  const user = JSON.parse(localStorage.getItem("userData"));
+  if (user) {
+    document.getElementById("name").value = user.name || "";
+    document.getElementById("email").value = user.email || "";
+    document.getElementById("phone").value = user.phone || "";
+    document.getElementById("password").value = user.password || "";
+    if (user.image) {
+      document.getElementById("previewImage").src = user.image;
+    }
+  }
+}
+
+// حفظ البيانات
+function saveSettings() {
+  const userData = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    password: document.getElementById("password").value,
+    image: document.getElementById("previewImage").src
+  };
+
+  localStorage.setItem("userData", JSON.stringify(userData));
+  alert("تم حفظ البيانات بنجاح ✅");
+}
+
+// تحميل صورة
+function loadImage(event) {
+  const reader = new FileReader();
+  reader.onload = function() {
+    document.getElementById("previewImage").src = reader.result;
+  }
+  reader.readAsDataURL(event.target.files[0]);
+}
+
+// تغيير المود
+function toggleTheme() {
+  const html = document.documentElement;
+  html.classList.toggle("dark");
+  localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+}
+
+</script>
+
+
+
+
+</body>
+</html>

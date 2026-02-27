@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#ec5b13",
+        "background-light": "#f8f6f6",
+        "background-dark": "#221610",
+        "emerald-islamic": "#064e3b",
+        "gold-accent": "#d4af37",
+      },
+    },
+  },
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+body { font-family: 'Public Sans', sans-serif; }
+.glass-effect {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+  
+ <a href="homi.html" class="flex items-center gap-2 text-primary font-bold">
+  <span class="material-symbols-outlined">arrow_forward</span>
+  رجوع
+</a>
+
+  <h1 class="text-xl font-extrabold text-center text-emerald-islamic dark:text-slate-100">
+      الفاتح الدكتور حسين الباز
+  </h1>
+
+  <button onclick="document.documentElement.classList.toggle('dark')" class="size-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
+    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+    <span class="material-symbols-outlined hidden dark:block text-yellow-500">light_mode</span>
+  </button>
+
+</header>
+<h1 class="text-xl font-bold text-center text-emerald-600 dark:text-slate-100">
+الهدايات التي تمت على يد الدكتور حسين الباز
+</h1>
+<main class="px-6 py-10">
+ <h1 class="text-xl font-bold text-center text-emerald-600 dark:text-slate-100">
+عدد الهدايات(1789)
+</h1>
+  <!-- <div class="grid grid-cols-2 gap-6"> -->
+
+  <!-- <div class="mb-4">
+<input id="searchInput" type="text" placeholder="ابحث عن الهداية..." 
+class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary/50 dark:bg-slate-800 dark:text-white"/>
+</div> -->
+
+<!-- <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">عدد الهدايات: <span class="font-bold text-emerald-islamic">1750</span></p> -->
+
+<!-- Grid of Videos -->
+<div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+  <!-- مثال بطاقة فيديو -->
+  <div class="video-card bg-white dark:bg-slate-800 rounded-3xl shadow-lg p-4 glass-effect flex flex-col items-center">
+    <div class="w-full aspect-video bg-black rounded-xl mb-2 flex items-center justify-center text-white font-bold text-lg">فيديو 1</div>
+    <h3 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm">الهداية إلى العلم</h3>
+  </div>
+
+  <div class="video-card bg-white dark:bg-slate-800 rounded-3xl shadow-lg p-4 glass-effect flex flex-col items-center">
+    <div class="w-full aspect-video bg-black rounded-xl mb-2 flex items-center justify-center text-white font-bold text-lg">فيديو 2</div>
+    <h3 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm">آداب طالب العلم</h3>
+  </div>
+
+  <div class="video-card bg-white dark:bg-slate-800 rounded-3xl shadow-lg p-4 glass-effect flex flex-col items-center">
+    <div class="w-full aspect-video bg-black rounded-xl mb-2 flex items-center justify-center text-white font-bold text-lg">فيديو 3</div>
+    <h3 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm">قصة نجاح هداية</h3>
+  </div>
+
+</div>
+<div class="video-card bg-white dark:bg-slate-800 rounded-3xl shadow-lg p-4 glass-effect flex flex-col items-center">
+    <div class="w-full aspect-video bg-black rounded-xl mb-2 flex items-center justify-center text-white font-bold text-lg">فيديو 3</div>
+    <h3 class="text-center font-bold text-slate-800 dark:text-slate-100 text-sm">قصة نجاح هداية</h3>
+  </div>
+
+</div>
+</main>
+
+
+
+
+</main>
+</body>
+</html>
